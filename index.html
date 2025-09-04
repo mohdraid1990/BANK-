@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Справочник по кодам валют - ЦБ РФ</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="loading-logo">💰</div>
+                <h2>Загрузка справочника валют...</h2>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <header>
+                <div class="header-icon">💰</div>
+                <h1>Справочник по кодам валют</h1>
+                <p>📊 Данные из API Центрального Банка России</p>
+                <div class="header-decoration">
+                    <span class="decoration-item">💱</span>
+                    <span class="decoration-item">🌐</span>
+                    <span class="decoration-item">📈</span>
+                </div>
+            </header>
+
+            <div id="error-message"></div>
+
+            <div class="api-section">
+                <h2>Методы API класса CBR</h2>
+
+                <!-- GetByItemID Method -->
+                <div class="method-section">
+                    <div class="method-header">
+                        <span class="method-icon">🔍</span>
+                        <h3>1. GetByItemID() - Получить валюту по ID</h3>
+                    </div>
+                    <div class="input-group">
+                        <label for="currency-id">🆔 ID валюты:</label>
+                        <input type="text" id="currency-id"
+                            placeholder="Например: R01035" value="R01035">
+                        <button id="get-by-id-btn">
+                            <span class="button-icon">🔎</span>
+                            Найти валюту
+                        </button>
+                    </div>
+                    <div id="result-by-id" class="result-container"></div>
+                </div>
+
+                <!-- GetItemByNominal Method -->
+                <div class="method-section">
+                    <div class="method-header">
+                        <span class="method-icon">📊</span>
+                        <h3>2. GetItemByNominal(min, max) - Получить валюты по
+                            номиналу</h3>
+                    </div>
+                    <div class="input-group">
+                        <label for="nominal-min">🔢 Минимальный номинал:</label>
+                        <input type="number" id="nominal-min" value="1" min="1"
+                            required
+                            placeholder="Введите минимум">
+                        <label for="nominal-max">🔢 Максимальный
+                            номинал:</label>
+                        <input type="number" id="nominal-max" value="2" min="1"
+                            required
+                            placeholder="Введите максимум">
+                        <button id="get-by-nominal-btn">
+                            <span class="button-icon">📈</span>
+                            Найти валюты
+                        </button>
+                    </div>
+                    <div id="result-by-nominal" class="result-container"></div>
+                </div>
+
+                <!-- GetItemByName Method -->
+                <div class="method-section">
+                    <div class="method-header">
+                        <span class="method-icon">🏷️</span>
+                        <h3>3. GetItemByName() - Получить валюту по
+                            названию</h3>
+                    </div>
+                    <div class="input-group">
+                        <label for="currency-name">💱 Название валюты:</label>
+                        <input type="text" id="currency-name"
+                            placeholder="Например: Доллар США или USD"
+                            value="Доллар США">
+                        <button id="get-by-name-btn">
+                            <span class="button-icon">🔍</span>
+                            Найти валюту
+                        </button>
+                    </div>
+                    <div id="result-by-name" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <div class="footer-content">
+                    <p>🏛️ Данные из API Центрального Банка России</p>
+                    <p>🔗 <a href="https://cbr.ru/scripts/XML_val.asp?d=0"
+                            target="_blank">cbr.ru/scripts/XML_val.asp?d=0</a></p>
+                </div>
+            </footer>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
